@@ -14,10 +14,10 @@ RUN git clone https://github.com/sstephenson/rbenv-default-gems.git /usr/local/r
 RUN git clone https://github.com/rkh/rbenv-update.git /usr/local/rbenv/plugins/rbenv-update
 
 # config
-ENV PATH /usr/local/rbenv/bin:$PATH
-ENV RBENV_ROOT /usr/local/rbenv
-# ENV CONFIGURE_OPTS --disable-install-doc --with-arch=i686 --enable-shared
-# ENV CONFIGURE_OPTS --disable-install-doc
+ENV PATH="/usr/local/rbenv/bin:$PATH"
+ENV RBENV_ROOT="/usr/local/rbenv"
+# ENV CONFIGURE_OPTS="--disable-install-doc --with-arch=i686 --enable-shared"
+# ENV CONFIGURE_OPTS="--disable-install-doc"
 # Build ruby with YJIT (requires rustc >= 1.58 at build time only)
 ENV RUBY_CONFIGURE_OPTS="--enable-yjit"
 
