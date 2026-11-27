@@ -2,7 +2,7 @@ FROM ubuntu:noble AS rbenvubuntu
 
 # Install packages for building ruby
 RUN apt-get update && apt-get upgrade -y
-RUN apt-get install -y --allow-downgrades --allow-remove-essential --allow-change-held-packages autoconf bison build-essential g++ libssl-dev libyaml-dev libreadline-dev zlib1g-dev libncurses-dev libffi-dev libgdbm-dev
+RUN apt-get install -y --allow-downgrades --allow-remove-essential --allow-change-held-packages autoconf bison build-essential g++ libssl-dev libyaml-dev libreadline-dev zlib1g-dev libncurses-dev libffi-dev libgdbm-dev rustc
 RUN apt-get install -y --allow-downgrades --allow-remove-essential --allow-change-held-packages curl git
 RUN apt-get clean
 
@@ -18,6 +18,8 @@ ENV PATH /usr/local/rbenv/bin:$PATH
 ENV RBENV_ROOT /usr/local/rbenv
 # ENV CONFIGURE_OPTS --disable-install-doc --with-arch=i686 --enable-shared
 # ENV CONFIGURE_OPTS --disable-install-doc
+# Build ruby with YJIT (requires rustc >= 1.58 at build time only)
+ENV RUBY_CONFIGURE_OPTS="--enable-yjit"
 
 RUN echo 'eval "$(rbenv init -)"' >> /etc/profile.d/rbenv.sh # or /etc/profile
 RUN echo 'eval "$(rbenv init -)"' >> /root/.bashrc
